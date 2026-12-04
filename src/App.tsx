@@ -74,93 +74,11 @@ function ConceptSite({ id }: { id: Concept }) {
   const services = ['Ship agency services', 'Port call coordination', 'Vessel husbandry', 'Marine logistics']
   const icons = [<Ship/>, <Anchor/>, <Compass/>, <Container/>]
   return <main className={`site ${c.theme}`}>
-    <header className="site-header">
-      <a href="/" className="site-logo">
-        <span className="logo-icon"><Anchor size={18}/></span>
-        <span>CROSSOVER.<small>MARITIME AGENCY</small></span>
-      </a>
-      <button className="mobile-toggle" 
-        aria-label={menu ? 'Close menu' : 'Open menu'} 
-        onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}
-      </button>
-      <nav className={menu ? 'site-nav open' : 
-        'site-nav'}>{[['About','about'],['Services','services'],
-        ['Operations','operations'],['Contact','contact']].map(([label, href]) => 
-        <a key={href} href={`#${href}`} onClick={() => setMenu(false)}>{label}</a>
-        )}
-        <a className="nav-cta" href="#contact">Start a conversation <ArrowUpRight size={14}/></a>
-      </nav>
-    </header>
-    <section className="site-hero" 
-        style={{backgroundImage:`linear-gradient
-        (90deg, rgba(4,20,37,.78), rgba(4,20,37,.2)), 
-        url(${photos(c.image)})`}}>
-      <div className="hero-content">
-        <p className="eyebrow">
-          <span className="eyebrow-line"/>{c.kicker}
-        </p>
-        <h1>{c.headline}</h1>
-        <p className="hero-intro">{c.intro}</p>
-        <div className="hero-actions">
-          <a className="button button-primary" href="#services">{c.cta}<ArrowRight size={16}/></a>
-          <a className="text-link" href="#about">Get to know us <ArrowDown size={15}/></a>
-        </div>
-      </div>
-      <div className="hero-bottom">
-        <span>PORT AGENCY · MARINE LOGISTICS · VESSEL SUPPORT</span>
-        <span>SCROLL TO EXPLORE <ArrowDown size={13}/></span>
-      </div>
-        <span className="hero-index">0{c.index} <i>/ 03</i></span>
-    </section>
-    <section className="intro-section" id="about">
-      <div className="section-kicker">
-        <span>01</span>
-        <span>ABOUT CROSSOVER MARITIME.</span>
-      </div>
-      <div className="intro-main"><h2>Good things happen<br/>when <em>everything connects.</em></h2>
-        <div className="intro-body">
-          <p>We are a maritime agency concept built around a simple idea: 
-            every successful port call depends on people who care about the details.
-          </p>
-          <p>Our team coordinates the moving parts with a steady hand and a clear 
-            line of communication—from pre-arrival planning through to departure.
-          </p>
-          <a className="under-link" href="#operations">Our approach <ArrowRight size={15}/></a>
-        </div>
-      </div>
-      <div className="value-strip">
-        <div><ShieldCheck/><b>Safety, always</b>
-        <span>Thoughtful preparation at every stage.</span>
-      </div>
-      <div><Waves/><b>Reliable by nature</b>
-        <span>Clear updates and dependable follow-through.</span>
-      </div>
-      <div><Globe2/><b>Connected locally</b>
-        <span>On-the-ground coordination, port by port.</span>
-      </div></div>
-    </section>
-    <section className="services-section" id="services">
-      <div className="section-kicker">
-        <span>02</span>
-        <span>WHAT WE CAN DO</span>
-      </div>
-    <div className="services-head">
-      <h2>Practical support.<br/><em>Precisely delivered.</em></h2>
-      <p>Illustrative service areas for this concept. 
-        Final scope to be confirmed with the client.</p>
-    </div>
-    <div className="service-grid">
-      {services.map((name, i) => <button key={name} 
-        className={`service-card ${service === i ? 'selected' : ''}`} 
-        onClick={() => setService(service === i ? null : i)} 
-        aria-expanded={service === i}>
-          <span className="service-icon">{icons[i]}</span>
-          <span className="service-no">0{i + 1}</span>
-          <h3>{name}</h3>
-          <p>{service === i ? 'Scope to be confirmed with the client. Support may include planning, local coordination and clear progress updates.' : ['Coordinating port formalities and local support for vessel calls.','Keeping port call requirements, people and timelines in sync.','Supporting crew, stores and vessel requirements alongside.','Connecting port-side needs with the right transport and supply.'][i]}</p>
-          <span className="card-more">{service === i ? 'CLOSE DETAIL' : 'EXPLORE SERVICE'} <ArrowUpRight size={14}/></span></button>)}</div></section>
-    <section className="operations-section" id="operations">
-      <div className="operations-photo"><img src={photos('photo-1498623116890-37e912163d5d', 1100)} alt="Cargo ship moving through a working harbour"/><span className="photo-caption">A WORLD OF CONNECTIONS / COVERAGE TO BE CONFIRMED</span></div><div className="operations-copy"><div className="section-kicker"><span>03</span><span>OUR OPERATIONS</span></div><h2>Local knowledge.<br/><em>Wider horizons.</em></h2><p>From a single port call to a network of maritime logistics, we help bring the right people and information together where it matters.</p><div className="coverage-box"><span className="coverage-icon"><Globe2/></span><div><b>Ports &amp; locations served</b><p>Coverage details to be confirmed with the client.</p></div><ChevronDown size={17}/></div><div className="coverage-tags"><span>PORT AGENCY</span><span>VESSEL SUPPORT</span><span>MARINE LOGISTICS</span></div></div></section>
+    <header className="site-header"><a href="/" className="site-logo"><span className="logo-icon"><Anchor size={18}/></span><span>CROSSOVER.<small>MARITIME AGENCY</small></span></a><button className="mobile-toggle" aria-label={menu ? 'Close menu' : 'Open menu'} onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button><nav className={menu ? 'site-nav open' : 'site-nav'}>{[['About','about'],['Services','services'],['Operations','operations'],['Contact','contact']].map(([label, href]) => <a key={href} href={`#${href}`} onClick={() => setMenu(false)}>{label}</a>)}<a className="nav-cta" href="#contact">Start a conversation <ArrowUpRight size={14}/></a></nav></header>
+    <section className="site-hero" style={{backgroundImage:`linear-gradient(90deg, rgba(4,20,37,.78), rgba(4,20,37,.2)), url(${photos(c.image)})`}}><div className="hero-content"><p className="eyebrow"><span className="eyebrow-line"/>{c.kicker}</p><h1>{c.headline}</h1><p className="hero-intro">{c.intro}</p><div className="hero-actions"><a className="button button-primary" href="#services">{c.cta}<ArrowRight size={16}/></a><a className="text-link" href="#about">Get to know us <ArrowDown size={15}/></a></div></div><div className="hero-bottom"><span>PORT AGENCY · MARINE LOGISTICS · VESSEL SUPPORT</span><span>SCROLL TO EXPLORE <ArrowDown size={13}/></span></div><span className="hero-index">0{c.index} <i>/ 03</i></span></section>
+    <section className="intro-section" id="about"><div className="section-kicker"><span>01</span><span>ABOUT CROSSOVER MARITIME.</span></div><div className="intro-main"><h2>Good things happen<br/>when <em>everything connects.</em></h2><div className="intro-body"><p>We are a maritime agency concept built around a simple idea: every successful port call depends on people who care about the details.</p><p>Our team coordinates the moving parts with a steady hand and a clear line of communication—from pre-arrival planning through to departure.</p><a className="under-link" href="#operations">Our approach <ArrowRight size={15}/></a></div></div><div className="value-strip"><div><ShieldCheck/><b>Safety, always</b><span>Thoughtful preparation at every stage.</span></div><div><Waves/><b>Reliable by nature</b><span>Clear updates and dependable follow-through.</span></div><div><Globe2/><b>Connected locally</b><span>On-the-ground coordination, port by port.</span></div></div></section>
+    <section className="services-section" id="services"><div className="section-kicker"><span>02</span><span>WHAT WE CAN DO</span></div><div className="services-head"><h2>Practical support.<br/><em>Precisely delivered.</em></h2><p>Illustrative service areas for this concept. Final scope to be confirmed with the client.</p></div><div className="service-grid">{services.map((name, i) => <button key={name} className={`service-card ${service === i ? 'selected' : ''}`} onClick={() => setService(service === i ? null : i)} aria-expanded={service === i}><span className="service-icon">{icons[i]}</span><span className="service-no">0{i + 1}</span><h3>{name}</h3><p>{service === i ? 'Scope to be confirmed with the client. Support may include planning, local coordination and clear progress updates.' : ['Coordinating port formalities and local support for vessel calls.','Keeping port call requirements, people and timelines in sync.','Supporting crew, stores and vessel requirements alongside.','Connecting port-side needs with the right transport and supply.'][i]}</p><span className="card-more">{service === i ? 'CLOSE DETAIL' : 'EXPLORE SERVICE'} <ArrowUpRight size={14}/></span></button>)}</div></section>
+    <section className="operations-section" id="operations"><div className="operations-photo"><img src={photos('photo-1498623116890-37e912163d5d', 1100)} alt="Cargo ship moving through a working harbour"/><span className="photo-caption">A WORLD OF CONNECTIONS / COVERAGE TO BE CONFIRMED</span></div><div className="operations-copy"><div className="section-kicker"><span>03</span><span>OUR OPERATIONS</span></div><h2>Local knowledge.<br/><em>Wider horizons.</em></h2><p>From a single port call to a network of maritime logistics, we help bring the right people and information together where it matters.</p><div className="coverage-box"><span className="coverage-icon"><Globe2/></span><div><b>Ports &amp; locations served</b><p>Coverage details to be confirmed with the client.</p></div><ChevronDown size={17}/></div><div className="coverage-tags"><span>PORT AGENCY</span><span>VESSEL SUPPORT</span><span>MARINE LOGISTICS</span></div></div></section>
     <section className="quote-section"><span className="quote-mark">“</span><blockquote>“A responsive, professional team that makes every port call feel considered.”</blockquote><p>ILLUSTRATIVE TESTIMONIAL · PLACEHOLDER FOR CLIENT APPROVAL</p><div className="quote-lines"><i/><i/><i/></div></section>
     <section className="contact-section" id="contact"><div className="contact-copy"><div className="section-kicker"><span>04</span><span>GET IN TOUCH</span></div><h2>Let’s make your<br/><em>next call count.</em></h2><p>Tell us what you need. We’ll be glad to talk through the possibilities.</p><div className="contact-detail"><span>EMAIL</span><b>hello@agency.example</b><span>TELEPHONE</span><b>+00 (0) 000 000 0000</b><span>OFFICE</span><b>Office address to be confirmed</b></div><div className="map-placeholder"><Globe2/><span>MAP INTEGRATION PLACEHOLDER</span></div></div><ContactForm/></section>
     <footer className="site-footer"><a href="/" className="site-logo"><span className="logo-icon"><Anchor size={17}/></span><span>CROSSOVER.<small>MARITIME AGENCY</small></span></a><p>Carefully connected. Ready for the next call.</p><div className="footer-meta"><span>SAMPLE CONTENT · ALL DETAILS SUBJECT TO CLIENT CONFIRMATION</span><a href="#top">BACK TO TOP ↑</a></div></footer>
